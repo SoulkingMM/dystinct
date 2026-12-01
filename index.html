@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - DysTinct</title>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lexend:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- header -->
   <header>
-    <div class="conteneur header-contenu">
+    <div class="header-contenu">
       <a href="index.html" class="logo">
-        <img src="images/logo.svg" alt="Logo DysTinct" width="44" height="44">
-        DysTinct
+        <img src="images/logo-petit.svg" alt="DysTinct, retour à l'accueil" width="69" height="60">
       </a>
       <nav>
         <ul>
@@ -24,8 +24,14 @@
           <li><a href="equipe.html">L'équipe</a></li>
         </ul>
       </nav>
-      <input type="search" class="recherche" placeholder="Rechercher...">
-      <a href="connexion.html" class="btn btn-contour">Connexion</a>
+      <div class="recherche">
+        <input type="search" placeholder="Rechercher...">
+        <img src="images/loupe.svg" alt="" width="28" height="28">
+      </div>
+      <a href="connexion.html" class="btn btn-contour">
+        <img src="images/compte.svg" alt="" width="24" height="24">
+        Connexion
+      </a>
       <a href="don.html" class="btn btn-don">Faire un don</a>
     </div>
   </header>
@@ -33,14 +39,79 @@
   <main>
     <!-- hero : titre + texte + 2 boutons + image -->
     <section class="hero">
-      <h1>Ce n'est pas de la paresse. C'est un trouble dys.</h1>
+      <div class="hero-texte">
+        <h1>Ce n'est pas de la paresse. C'est un <span class="surligne">trouble dys</span>.</h1>
+        <p>
+          Les troubles dys touchent plusieurs enfants par classe. On les prend souvent
+          pour de la paresse. DysTinct aide ces enfants à être compris.
+        </p>
+        <div class="hero-boutons">
+          <a href="don.html" class="btn btn-don">Je fais un don</a>
+          <a href="valeurs.html" class="btn btn-contour">Comprendre les troubles dys</a>
+        </div>
+      </div>
+      <img src="images/eleve-lettres-melangees.jpg" alt="Élève découragé devant son cahier, avec des lettres mélangées dans une bulle" class="hero-image">
     </section>
 
     <!-- texte avec les lettres mélangées -->
-    <section class="simulation"></section>
+    <section class="simulation">
+      <div class="simulation-boite">
+        <p class="simulation-etiquette">Simulation · lisibilité pour dyslexique</p>
+        <h2>Lisez ce texte jusqu'au bout</h2>
+        <div class="simulation-texte">
+          <p class="melange">Pnedant que vuos lsiez, un efannt dys fiat cet eofrft tuos les jruos en clsase.</p>
+          <p class="normal">Pendant que vous lisez, un enfant dys fait cet effort tous les jours en classe.</p>
+        </div>
+        <p class="simulation-aide">Passez la souris sur la phrase : les lettres se remettent dans l'ordre.</p>
+      </div>
+    </section>
 
     <!-- nos actions (grille) -->
-    <section class="missions"></section>
+    <section class="missions">
+      <h2>Ce que vos dons rendent possible</h2>
+      <div class="missions-grille">
+
+        <article class="mission">
+          <img src="images/atelier-groupe.jpg" alt="Un atelier avec des jeunes et des adultes autour d'une grande table">
+          <span class="badge">Sensibiliser</span>
+          <h3>Atelier dys en classe</h3>
+          <p>On vient dans les classes expliquer les troubles dys aux élèves et aux profs.</p>
+          <div class="barre"><div class="barre-remplie" style="width: 60%"></div></div>
+          <p class="barre-texte">1 200 € collectés sur 2 000 €</p>
+        </article>
+
+        <article class="mission">
+          <img src="images/groupe-parole.jpg" alt="Un groupe de parole assis en cercle dans une salle">
+          <span class="badge">Proximité</span>
+          <h3>Groupes de parole</h3>
+          <p>Un espace pour parler de son vécu entre enfants et parents, sans être jugé.</p>
+          <div class="barre"><div class="barre-remplie" style="width: 30%"></div></div>
+          <p class="barre-texte">450 € collectés sur 1 500 €</p>
+        </article>
+
+        <article class="mission">
+          <img src="images/materiel-adapte.jpg" alt="Un enfant lit avec une règle de lecture colorée posée sur la ligne">
+          <span class="badge">Équité</span>
+          <h3>Matériel adapté</h3>
+          <p>Les dons financent des outils qui facilitent la scolarité des enfants dys.</p>
+          <div class="barre"><div class="barre-remplie" style="width: 80%"></div></div>
+          <p class="barre-texte">800 € collectés sur 1 000 €</p>
+        </article>
+
+        <!-- la vidéo prend 2 colonnes -->
+        <div class="mission-video">
+          <iframe src="https://www.youtube.com/embed/dchDdYBKq2Q" title="C'est quoi la dyslexie ? - 1 jour, 1 question" allowfullscreen></iframe>
+        </div>
+
+        <article class="mission">
+          <span class="badge">Crédibiliser</span>
+          <h3>Vidéo courte de sensibilisation</h3>
+          <p>Des vidéos courtes pour expliquer les troubles dys aux jeunes de 10 à 18 ans.</p>
+          <a href="#">Voir nos vidéos →</a>
+        </article>
+
+      </div>
+    </section>
 
     <!-- témoignages -->
     <section class="temoignages"></section>
@@ -53,8 +124,8 @@
   <footer>
     <div class="conteneur footer-colonnes">
       <div>
-        <p class="footer-titre">DysTinct</p>
-        <p>Association pour les enfants dys</p>
+        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys" width="250" height="65">
+        <p>Pour qu'aucun enfant n'ait à se justifier</p>
       </div>
       <div>
         <h3>Liens rapides</h3>
@@ -66,14 +137,14 @@
         </ul>
       </div>
       <div>
-        <h3>Newsletter</h3>
+        <h3>Nos newsletters</h3>
         <form class="newsletter">
           <input type="email" placeholder="votre@email.fr">
           <button type="submit" class="btn btn-don">OK</button>
         </form>
       </div>
       <div>
-        <h3>Réseaux sociaux</h3>
+        <h3>Nos réseaux</h3>
         <ul>
           <li><a href="#">TikTok</a></li>
           <li><a href="#">Instagram</a></li>
@@ -82,8 +153,7 @@
       </div>
     </div>
     <div class="conteneur footer-bas">
-      <p>© 2026 DysTinct</p>
-      <p><a href="#">Mentions légales</a> - <a href="#">Confidentialité</a></p>
+      <p>© 2026 DysTinct · <a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
     </div>
   </footer>
 
