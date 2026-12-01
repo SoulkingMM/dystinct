@@ -286,16 +286,35 @@ main section {
   font-size: 22px;
 }
 
-.simulation-texte .normal {
-  display: none;
+/* un mot = la version mélangée + la vraie posée par-dessus */
+.mot {
+  position: relative;
+  display: inline-block;
 }
 
-.simulation-texte:hover .melange {
-  display: none;
+.mot span {
+  display: inline-block;
+  transition: opacity 0.4s, transform 0.2s;
+  transition-delay: var(--delai);
 }
 
-.simulation-texte:hover .normal {
-  display: block;
+.mot .vrai {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* au survol : le mot mélangé disparaît, le vrai descend à sa place */
+.simulation-texte:hover .faux {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.simulation-texte:hover .vrai {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .simulation-aide {
@@ -371,13 +390,77 @@ main section {
 }
 
 /* témoignages */
+.temoignages h2 {
+  margin-bottom: 0;
+}
+
+.temoignages-info {
+  font-size: 16px;
+  margin-top: 0;
+}
+
+.temoignages-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.temoignage {
+  margin: 0;
+  padding: 8px 0 8px 24px;
+  border-left: 6px solid var(--corail);
+}
+
+.temoignage p {
+  margin: 0 0 16px;
+}
+
+.temoignage .auteur {
+  font-weight: bold;
+  margin: 0;
+}
 
 /* bandeau don */
+.bandeau-boite {
+  background-color: #F9E6DA;
+  border-radius: 16px;
+  padding: 24px 40px;
+}
+
+.bandeau-boite h2 {
+  margin-top: 0;
+}
+
+.bandeau-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bandeau-liens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.bandeau-liens a {
+  color: var(--texte);
+  font-weight: bold;
+}
 
 /* accueil sur tablette */
 @media (max-width: 900px) {
   .missions-grille {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .temoignages-grille {
+    grid-template-columns: 1fr;
   }
 }
 

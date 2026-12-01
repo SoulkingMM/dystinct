@@ -59,8 +59,24 @@
         <p class="simulation-etiquette">Simulation · lisibilité pour dyslexique</p>
         <h2>Lisez ce texte jusqu'au bout</h2>
         <div class="simulation-texte">
-          <p class="melange">Pnedant que vuos lsiez, un efannt dys fiat cet eofrft tuos les jruos en clsase.</p>
-          <p class="normal">Pendant que vous lisez, un enfant dys fait cet effort tous les jours en classe.</p>
+          <!-- chaque mot a sa version mélangée et sa vraie version, avec un délai qui augmente -->
+          <p>
+            <span class="mot" style="--delai: 0s"><span class="faux">Pnedant</span><span class="vrai">Pendant</span></span>
+            que
+            <span class="mot" style="--delai: 0.1s"><span class="faux">vuos</span><span class="vrai">vous</span></span>
+            <span class="mot" style="--delai: 0.2s"><span class="faux">lsiez</span><span class="vrai">lisez</span></span>,
+            un
+            <span class="mot" style="--delai: 0.3s"><span class="faux">efannt</span><span class="vrai">enfant</span></span>
+            dys
+            <span class="mot" style="--delai: 0.4s"><span class="faux">fiat</span><span class="vrai">fait</span></span>
+            cet
+            <span class="mot" style="--delai: 0.5s"><span class="faux">eofrft</span><span class="vrai">effort</span></span>
+            <span class="mot" style="--delai: 0.6s"><span class="faux">tuos</span><span class="vrai">tous</span></span>
+            les
+            <span class="mot" style="--delai: 0.7s"><span class="faux">jruos</span><span class="vrai">jours</span></span>
+            en
+            <span class="mot" style="--delai: 0.8s"><span class="faux">clsase</span><span class="vrai">classe</span></span>.
+          </p>
         </div>
         <p class="simulation-aide">Passez la souris sur la phrase : les lettres se remettent dans l'ordre.</p>
       </div>
@@ -114,10 +130,43 @@
     </section>
 
     <!-- témoignages -->
-    <section class="temoignages"></section>
+    <section class="temoignages">
+      <h2>Leurs mots, leur vécu</h2>
+      <p class="temoignages-info">Témoignages fictifs</p>
+      <div class="temoignages-grille">
+
+        <blockquote class="temoignage">
+          <p>« À l'école, on disait que Léo ne travaillait pas. Ici, j'ai enfin compris sa dyslexie. »</p>
+          <p class="auteur">— Sophie, maman de Léo</p>
+        </blockquote>
+
+        <blockquote class="temoignage">
+          <p>« Sur TikTok, j'ai vu que je n'étais pas la seule. Ici, je me sens comprise. »</p>
+          <p class="auteur">— Inès, 15 ans, élève</p>
+        </blockquote>
+
+        <blockquote class="temoignage">
+          <p>« Après l'atelier, j'ai changé ma façon de faire les dictées pour mes deux élèves dys. »</p>
+          <p class="auteur">— Karim, enseignant</p>
+        </blockquote>
+
+      </div>
+    </section>
 
     <!-- bandeau don -->
-    <section class="bandeau-don"></section>
+    <section class="bandeau-don">
+      <div class="bandeau-boite">
+        <h2>S'engager à nos côtés</h2>
+        <div class="bandeau-contenu">
+          <ul class="bandeau-liens">
+            <li><a href="equipe.html">Devenir bénévole</a></li>
+            <li><a href="inscription.html">Créer un compte</a></li>
+            <li><a href="#">Nous contacter</a></li>
+          </ul>
+          <a href="don.html" class="btn btn-don">Faire un don →</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- footer -->
