@@ -4,6 +4,7 @@
       - couleurs et base
       - boutons
       - surlignage des titres
+      - mode dys
       - header
       - footer
       - sections des pages
@@ -29,6 +30,20 @@
   --texte: #1E1E2E;
   --fond: #FFF9F2;
   --jaune: #F6D982;
+  --police-titres: 'Fredoka', Arial, sans-serif;
+}
+
+/* police opendyslexic (fichiers dans le dossier polices) */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url("polices/OpenDyslexic-Regular.woff2");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url("polices/OpenDyslexic-Bold.woff2");
+  font-weight: bold;
 }
 
 * {
@@ -45,7 +60,7 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: 'Fredoka', Arial, sans-serif;
+  font-family: var(--police-titres);
   font-weight: 600;
 }
 
@@ -102,6 +117,66 @@ img {
   background-color: var(--jaune);
   border-radius: 10px;
   z-index: -1;
+}
+
+/* mode dys */
+/* la case est invisible mais marche toujours au clavier (tab + espace) */
+#mode-dys {
+  position: fixed;
+  opacity: 0;
+}
+
+/* petite barre en haut à droite du header */
+.header-haut {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 24px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bouton-dys {
+  padding: 2px 14px;
+  border-radius: 30px;
+  border: 2px solid var(--texte);
+  background-color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* bouton activé */
+#mode-dys:checked ~ header .bouton-dys {
+  background-color: var(--texte);
+  color: white;
+}
+
+/* contour quand on arrive dessus au clavier */
+#mode-dys:focus ~ header .bouton-dys {
+  outline: 3px solid var(--corail);
+}
+
+/* grand écran : le bouton va dans la marge vide à gauche du logo */
+@media (min-width: 1360px) {
+  header {
+    position: relative;
+  }
+
+  .header-haut {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+  }
+}
+
+/* quand la case est cochée : le contenu et le footer passent en opendyslexic */
+/* le header garde sa police, sinon il ne tient plus sur une ligne (opendyslexic est très large) */
+#mode-dys:checked ~ main,
+#mode-dys:checked ~ footer {
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+  --police-titres: 'OpenDyslexic', Arial, sans-serif;
 }
 
 /* header */
