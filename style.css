@@ -1,9 +1,34 @@
+/* ==
+   sommaire
+   1. commun (tout le site) : on prévient le groupe avant de toucher
+      - couleurs et base
+      - boutons
+      - surlignage des titres
+      - header
+      - footer
+      - sections des pages
+      - responsive commun
+   2. accueil
+   3. à propos
+   4. valeurs
+   5. équipe
+   6. don
+   7. connexion et inscription
+   chaque page a son responsive à la fin de son bloc
+   === */
+
+
+/* =========
+   1. commun
+   ==== */
+
 /* couleurs et polices */
 :root {
-  --bleu: #394999;
-  --orange: #EC9C5C;
+  --vert: #ADD5CC;
+  --corail: #E89A85;
   --texte: #1E1E2E;
   --fond: #FFF9F2;
+  --jaune: #F6D982;
 }
 
 * {
@@ -12,7 +37,7 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Lexend', Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   color: var(--texte);
@@ -20,11 +45,12 @@ body {
 }
 
 h1, h2, h3 {
-  color: var(--bleu);
+  font-family: 'Fredoka', Arial, sans-serif;
+  font-weight: 600;
 }
 
-a {
-  color: var(--bleu);
+input, button {
+  font-family: inherit;
 }
 
 img {
@@ -44,44 +70,63 @@ img {
   border-radius: 30px;
   font-weight: bold;
   text-decoration: none;
-  border: 2px solid var(--bleu);
-  cursor: pointer;
-  font-size: 16px;
+  color: var(--texte);
+  border: none;
+}
+
+.btn-don {
+  background-color: var(--corail);
 }
 
 .btn-contour {
   background-color: white;
-  color: var(--bleu);
+  border: 2px solid var(--texte);
 }
 
-.btn-don {
-  background-color: var(--orange);
-  border-color: var(--orange);
-  color: var(--texte);
+.btn img {
+  vertical-align: middle;
+}
+
+/* surlignage des titres */
+.surligne {
+  position: relative;
+}
+
+.surligne::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 10px;
+  height: 35%;
+  background-color: var(--jaune);
+  border-radius: 10px;
+  z-index: -1;
 }
 
 /* header */
 header {
   background-color: white;
-  border-bottom: 2px solid #EEE6DA;
+  border-bottom: 1px solid black;
 }
 
 .header-contenu {
+  max-width: 1120px;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  gap: 20px;
+  padding: 12px 24px;
 }
 
 .logo {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 24px;
-  font-weight: bold;
-  text-decoration: none;
+}
+
+.logo img {
+  height: 52px;
+  width: auto;
 }
 
 nav {
@@ -93,49 +138,70 @@ nav ul {
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
 nav a {
   color: var(--texte);
   text-decoration: none;
+  font-size: 18px;
 }
 
-nav a:hover,
-nav a.actif {
-  color: var(--bleu);
-  font-weight: bold;
+nav a:hover {
   text-decoration: underline;
 }
 
+nav a.actif {
+  font-weight: bold;
+}
+
 .recherche {
-  width: 140px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recherche input {
+  width: 150px;
   padding: 10px 14px;
-  border: 2px solid #DDD;
+  border: 2px solid var(--texte);
   border-radius: 30px;
+  font-size: 16px;
+}
+
+header .btn-don {
+  font-size: 18px;
 }
 
 /* footer */
 footer {
-  background-color: var(--bleu);
-  color: white;
   margin-top: 80px;
-  padding-top: 40px;
+  padding: 24px 0;
+  background-color: white;
+  border-top: 8px solid var(--corail);
 }
 
-footer h3,
 footer a {
-  color: white;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer h3 {
+  font-size: 16px;
+  font-weight: normal;
+  text-transform: uppercase;
+  margin: 16px 0 8px;
 }
 
 footer ul {
   list-style: none;
+  margin: 0;
   padding: 0;
-}
-
-.footer-titre {
-  font-size: 22px;
-  font-weight: bold;
 }
 
 .footer-colonnes {
@@ -146,22 +212,20 @@ footer ul {
 
 .newsletter {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
 .newsletter input {
   width: 100%;
   padding: 10px 14px;
-  border: none;
-  border-radius: 30px;
+  border: 1px solid #CCC;
+  border-radius: 6px;
+  font-size: 16px;
 }
 
 .footer-bas {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
   margin-top: 24px;
-  font-size: 14px;
 }
 
 /* sections des pages */
@@ -171,36 +235,192 @@ main section {
   padding: 48px 24px 0;
 }
 
-/* accueil */
-
-/* à propos */
-
-/* valeurs */
-
-/* équipe */
-
-/* don */
-
-/* connexion et inscription */
-
-/* responsive tablette */
+/* responsive commun : tablette */
 @media (max-width: 900px) {
   .footer-colonnes {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* responsive téléphone */
+/* responsive commun : téléphone */
 @media (max-width: 600px) {
-  nav ul {
-    flex-wrap: wrap;
-  }
-
   .footer-colonnes {
     grid-template-columns: 1fr;
   }
+}
 
-  .footer-bas {
-    flex-direction: column;
+
+/* ==================================================
+   2. accueil
+   ================================================== */
+
+/* hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* simulation de lecture */
+.simulation-boite {
+  background-color: #EDE6DA;
+  border-radius: 16px;
+  padding: 24px 40px;
+}
+
+.simulation-etiquette {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 16px;
+  margin: 0;
+}
+
+.simulation-texte p {
+  font-size: 22px;
+}
+
+.simulation-texte .normal {
+  display: none;
+}
+
+.simulation-texte:hover .melange {
+  display: none;
+}
+
+.simulation-texte:hover .normal {
+  display: block;
+}
+
+.simulation-aide {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* nos actions (grille) */
+.missions-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.mission img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.mission h3 {
+  margin: 8px 0;
+}
+
+.mission p {
+  margin: 0 0 12px;
+}
+
+.mission a {
+  color: var(--texte);
+  font-weight: bold;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 12px;
+  border-radius: 30px;
+  background-color: var(--vert);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* barre de progression */
+.barre {
+  height: 12px;
+  background-color: #F6E3D6;
+  border-radius: 10px;
+}
+
+.barre-remplie {
+  height: 100%;
+  background-color: var(--corail);
+  border-radius: 10px;
+}
+
+.barre-texte {
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+/* la vidéo prend 2 colonnes */
+.mission-video {
+  grid-column: span 2;
+}
+
+.mission-video iframe {
+  width: 100%;
+  height: 340px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* témoignages */
+
+/* bandeau don */
+
+/* accueil sur tablette */
+@media (max-width: 900px) {
+  .missions-grille {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* accueil sur téléphone */
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .missions-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-video {
+    grid-column: span 1;
+  }
+
+  .mission-video iframe {
+    height: 220px;
+  }
+}
+
+
+/* ==================================================
+   3. à propos
+   ================================================== */
+
+
+/* ==================================================
+   4. valeurs
+   ================================================== */
+
+
+/* ==================================================
+   5. équipe
+   ================================================== */
+
+
+/* ==================================================
+   6. don
+   ================================================== */
+
+
+/* ==================================================
+   7. connexion et inscription
+   ================================================== */
