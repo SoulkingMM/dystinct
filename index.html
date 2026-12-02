@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - DysTinct</title>
   <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lexend:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lexend:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,12 +15,9 @@
 
   <!-- header -->
   <header>
-    <div class="header-haut">
-      <label for="mode-dys" class="bouton-dys">Mode dys</label>
-    </div>
     <div class="header-contenu">
       <a href="index.html" class="logo">
-        <img src="images/logo-petit.svg" alt="DysTinct, retour à l'accueil" width="69" height="60">
+        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys, retour à l'accueil" width="154" height="40">
       </a>
       <nav>
         <ul>
@@ -31,7 +28,7 @@
         </ul>
       </nav>
       <div class="recherche">
-        <input type="search" placeholder="Rechercher...">
+        <input type="search" placeholder="Rechercher">
         <img src="images/loupe.svg" alt="" width="28" height="28">
       </div>
       <a href="connexion.html" class="btn btn-contour">
@@ -39,6 +36,7 @@
         Connexion
       </a>
       <a href="don.html" class="btn btn-don">Faire un don</a>
+      <label for="mode-dys" class="bouton-dys">Mode dys</label>
     </div>
   </header>
 
@@ -46,10 +44,13 @@
     <!-- hero : titre + texte + 2 boutons + image -->
     <section class="hero">
       <div class="hero-texte">
-        <h1>Ce n'est pas de la paresse. C'est un <span class="surligne">trouble dys</span>.</h1>
+        <h1>
+          <span class="titre-ligne1">Ce n'est pas de la paresse.</span>
+          <span class="titre-ligne2">C'est un <span class="surligne">trouble dys.</span></span>
+        </h1>
         <p>
-          Les troubles dys touchent plusieurs enfants par classe. On les prend souvent
-          pour de la paresse. DysTinct aide ces enfants à être compris.
+          DysTinct aide l'école à voir les troubles dys (dyslexie, dysorthographie,
+          dyspraxie, dysphasie, dyscalculie), pour qu'aucun enfant n'ait à se justifier.
         </p>
         <div class="hero-boutons">
           <a href="don.html" class="btn btn-don">Je fais un don</a>
@@ -62,7 +63,6 @@
     <!-- texte avec les lettres mélangées -->
     <section class="simulation">
       <div class="simulation-boite">
-        <p class="simulation-etiquette">Simulation · lisibilité pour dyslexique</p>
         <h2>Lisez ce texte jusqu'au bout</h2>
         <div class="simulation-texte">
           <!-- chaque mot a sa version mélangée et sa vraie version, avec un délai qui augmente -->
@@ -84,7 +84,7 @@
             <span class="mot" style="--delai: 0.8s"><span class="faux">clsase</span><span class="vrai">classe</span></span>.
           </p>
         </div>
-        <p class="simulation-aide">Passez la souris sur la phrase : les lettres se remettent dans l'ordre.</p>
+        <p class="simulation-aide">Passez la souris ou appuyez sur la phrase : les lettres se remettent dans l'ordre.</p>
       </div>
     </section>
 
@@ -126,10 +126,9 @@
         </div>
 
         <article class="mission">
-          <span class="badge">Crédibiliser</span>
           <h3>Vidéo courte de sensibilisation</h3>
           <p>Des vidéos courtes pour expliquer les troubles dys aux jeunes de 10 à 18 ans.</p>
-          <a href="#">Voir nos vidéos →</a>
+          <a href="#">Voir nos vidéos</a>
         </article>
 
       </div>
@@ -141,7 +140,7 @@
       <p class="temoignages-info">Témoignages fictifs</p>
       <div class="temoignages-grille">
 
-        <blockquote class="temoignage">
+        <blockquote class="temoignage temoignage-principal">
           <p>« À l'école, on disait que Léo ne travaillait pas. Ici, j'ai enfin compris sa dyslexie. »</p>
           <p class="auteur">— Sophie, maman de Léo</p>
         </blockquote>
@@ -169,7 +168,7 @@
             <li><a href="inscription.html">Créer un compte</a></li>
             <li><a href="#">Nous contacter</a></li>
           </ul>
-          <a href="don.html" class="btn btn-don">Faire un don →</a>
+          <a href="don.html" class="btn btn-don">Faire un don</a>
         </div>
       </div>
     </section>
@@ -192,7 +191,7 @@
         </ul>
       </div>
       <div>
-        <h3>Nos newsletters</h3>
+        <h3>Newsletter</h3>
         <form class="newsletter">
           <input type="email" placeholder="votre@email.fr">
           <button type="submit" class="btn btn-don">OK</button>

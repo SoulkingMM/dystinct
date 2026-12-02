@@ -62,6 +62,7 @@ body {
 h1, h2, h3 {
   font-family: var(--police-titres);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 input, button {
@@ -126,17 +127,9 @@ img {
   opacity: 0;
 }
 
-/* petite barre en haut à droite du header */
-.header-haut {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 8px 24px 0;
-  display: flex;
-  justify-content: flex-end;
-}
-
+/* le bouton est tout à droite du header */
 .bouton-dys {
-  padding: 2px 14px;
+  padding: 6px 14px;
   border-radius: 30px;
   border: 2px solid var(--texte);
   background-color: white;
@@ -156,21 +149,6 @@ img {
   outline: 3px solid var(--corail);
 }
 
-/* grand écran : le bouton va dans la marge vide à gauche du logo */
-@media (min-width: 1360px) {
-  header {
-    position: relative;
-  }
-
-  .header-haut {
-    position: absolute;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 0;
-  }
-}
-
 /* quand la case est cochée : le contenu et le footer passent en opendyslexic */
 /* le header garde sa police, sinon il ne tient plus sur une ligne (opendyslexic est très large) */
 #mode-dys:checked ~ main,
@@ -185,14 +163,13 @@ header {
   border-bottom: 1px solid black;
 }
 
+/* pleine largeur : le logo est collé à gauche, le mode dys collé à droite */
 .header-contenu {
-  max-width: 1120px;
-  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  padding: 12px 24px;
+  gap: 16px;
+  padding: 12px 20px;
 }
 
 .logo {
@@ -200,7 +177,7 @@ header {
 }
 
 .logo img {
-  height: 52px;
+  height: 40px;
   width: auto;
 }
 
@@ -214,13 +191,13 @@ nav ul {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 20px;
 }
 
 nav a {
   color: var(--texte);
   text-decoration: none;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 nav a:hover {
@@ -231,18 +208,30 @@ nav a.actif {
   font-weight: bold;
 }
 
+/* la loupe est posée dans le champ, à droite */
 .recherche {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  position: relative;
 }
 
 .recherche input {
-  width: 150px;
-  padding: 10px 14px;
+  width: 160px;
+  padding: 10px 40px 10px 14px;
   border: 2px solid var(--texte);
   border-radius: 30px;
   font-size: 16px;
+}
+
+.recherche img {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+header .btn {
+  padding: 10px 18px;
 }
 
 header .btn-don {
@@ -317,6 +306,32 @@ main section {
   }
 }
 
+/* responsive commun : petit écran */
+/* on cache la recherche pour que le header reste sur une ligne et ne prenne pas tout l'écran */
+@media (max-width: 1150px) {
+  .recherche {
+    display: none;
+  }
+}
+
+/* responsive commun : tablette et téléphone */
+/* ligne 1 : logo + mode dys, ligne 2 : le menu, ligne 3 : connexion + don */
+@media (max-width: 1000px) {
+  .bouton-dys {
+    order: 1;
+    margin-left: auto;
+  }
+
+  nav {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  header .btn {
+    order: 3;
+  }
+}
+
 /* responsive commun : téléphone */
 @media (max-width: 600px) {
   .footer-colonnes {
@@ -332,9 +347,31 @@ main section {
 /* hero */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3fr 2fr;
   gap: 40px;
   align-items: center;
+}
+
+/* titre sur 2 lignes et 2 couleurs comme la maquette */
+.hero h1 {
+  font-size: 46px;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+/* le blanc de l'image disparaît, le dessin se pose sur le fond crème */
+.hero-image {
+  mix-blend-mode: multiply;
+}
+
+.titre-ligne1,
+.titre-ligne2 {
+  display: block;
+}
+
+/* texte foncé + surlignage vert de l'asso (le vert est trop clair pour écrire avec) */
+.hero .surligne::after {
+  background-color: var(--vert);
 }
 
 .hero-boutons {
@@ -348,13 +385,6 @@ main section {
   background-color: #EDE6DA;
   border-radius: 16px;
   padding: 24px 40px;
-}
-
-.simulation-etiquette {
-  text-transform: uppercase;
-  font-weight: bold;
-  font-size: 16px;
-  margin: 0;
 }
 
 .simulation-texte p {
@@ -382,12 +412,15 @@ main section {
 }
 
 /* au survol : le mot mélangé disparaît, le vrai descend à sa place */
-.simulation-texte:hover .faux {
+/* :active = quand on appuie avec le doigt sur téléphone */
+.simulation-texte:hover .faux,
+.simulation-texte:active .faux {
   opacity: 0;
   transform: translateY(8px);
 }
 
-.simulation-texte:hover .vrai {
+.simulation-texte:hover .vrai,
+.simulation-texte:active .vrai {
   opacity: 1;
   transform: translateY(0);
 }
@@ -474,9 +507,10 @@ main section {
   margin-top: 0;
 }
 
+/* le témoignage de sophie (notre persona principal) a une colonne plus large */
 .temoignages-grille {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 32px;
 }
 
@@ -493,6 +527,10 @@ main section {
 .temoignage .auteur {
   font-weight: bold;
   margin: 0;
+}
+
+.temoignage-principal p {
+  font-size: 21px;
 }
 
 /* bandeau don */
@@ -543,6 +581,10 @@ main section {
 @media (max-width: 600px) {
   .hero {
     grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 32px;
   }
 
   .missions-grille {
