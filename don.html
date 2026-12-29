@@ -17,7 +17,7 @@
   <header>
     <div class="header-contenu">
       <a href="index.html" class="logo">
-        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys, retour à l'accueil" width="152" height="40">
+        <img src="images/logo-nom.svg" alt="DysTinct, retour à l'accueil" width="217" height="44">
       </a>
       <nav>
         <ul>
@@ -45,11 +45,111 @@
       <h1>Faire un don et nous soutenir</h1>
     </section>
 
-    <!-- nos besoins -->
-    <section class="besoins"></section>
+    <div class="conteneur don-contenu">
 
-    <!-- formulaire de don -->
-    <section class="formulaire-don"></section>
+      <!-- nos besoins -->
+      <section class="besoins">
+        <h2>À quoi sert votre don ?</h2>
+        <p><span class="prix">10 €</span> Kit de lecture adapté</p>
+        <p><span class="prix">20 €</span> Atelier en classe</p>
+        <p><span class="prix">50 €</span> Groupe de parole</p>
+        <p><span class="prix">100 €</span> Formation d'un(e) prof</p>
+      </section>
+
+      <div class="milieu">
+
+        <!-- formulaire de don (démonstration) -->
+        <section class="formulaire-don">
+          <form>
+            <!-- sélecteur en pur css : boutons radio cachés + label -->
+            <h2>1 · Fréquence</h2>
+            <div class="groupe-choix">
+              <input type="radio" name="frequence" id="ponctuel" checked>
+              <label for="ponctuel" class="choix">Ponctuel</label>
+              <input type="radio" name="frequence" id="mensuel">
+              <label for="mensuel" class="choix">Mensuel</label>
+            </div>
+
+            <h2>2 · Montant</h2>
+            <div class="groupe-choix">
+              <input type="radio" name="montant" id="m10">
+              <label for="m10" class="choix">10 €</label>
+              <input type="radio" name="montant" id="m20" checked>
+              <label for="m20" class="choix">20 €</label>
+              <input type="radio" name="montant" id="m50">
+              <label for="m50" class="choix">50 €</label>
+              <input type="radio" name="montant" id="mautre">
+              <label for="mautre" class="choix">Autre</label>
+            </div>
+            <label for="autre">Autre montant</label>
+            <input type="text" id="autre" placeholder="Ex : 45 €">
+
+            <h2>3 · Vos informations</h2>
+            <div class="deux-champs">
+              <div>
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom">
+              </div>
+              <div>
+                <label for="nom">Nom</label>
+                <input type="text" id="nom">
+              </div>
+            </div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse">
+
+            <h2>4 · Moyen de paiement</h2>
+            <div class="groupe-choix">
+              <input type="radio" name="paiement" id="carte-bancaire" checked>
+              <label for="carte-bancaire" class="choix">Carte bancaire</label>
+              <input type="radio" name="paiement" id="paypal">
+              <label for="paypal" class="choix">PayPal</label>
+              <input type="radio" name="paiement" id="apple-pay">
+              <label for="apple-pay" class="choix">Apple Pay</label>
+            </div>
+            <label for="carte">Numéro de carte</label>
+            <input type="text" id="carte" placeholder="•••• •••• •••• ••••">
+            <div class="deux-champs">
+              <div>
+                <label for="expiration">Expiration</label>
+                <input type="text" id="expiration" placeholder="MM/AA">
+              </div>
+              <div>
+                <label for="crypto">Cryptogramme</label>
+                <input type="text" id="crypto" placeholder="123">
+              </div>
+            </div>
+
+            <p class="accord"><input type="checkbox" id="accord"> <label for="accord">J'accepte la politique de confidentialité</label></p>
+            <button type="submit" class="btn btn-don btn-valider">Valider mon don</button>
+          </form>
+        </section>
+
+        <!-- où va l'argent -->
+        <section class="repartition">
+          <h2>Où va votre argent ?</h2>
+          <p>70 % · Actions auprès des enfants</p>
+          <div class="barre"><div class="barre-remplie" style="width: 70%"></div></div>
+          <p>20 % · Sensibilisation</p>
+          <div class="barre"><div class="barre-remplie" style="width: 20%"></div></div>
+          <p>10 % · Fonctionnement</p>
+          <div class="barre"><div class="barre-remplie" style="width: 10%"></div></div>
+        </section>
+
+      </div>
+
+      <!-- confiance -->
+      <section class="confiance">
+        <h2>Votre don en confiance</h2>
+        <p><span class="prix">66 %</span> déductible des impôts</p>
+        <p>Paiement sécurisé</p>
+        <p>Reçu fiscal envoyé par e-mail</p>
+        <p>Sans engagement</p>
+      </section>
+
+    </div>
   </main>
 
   <!-- footer -->

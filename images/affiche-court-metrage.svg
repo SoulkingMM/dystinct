@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <!-- couverture du court-métrage : s'affiche tant qu'on n'a pas lancé la lecture -->
+  <rect width="640" height="360" fill="#ADD5CC"/>
+  <circle cx="600" cy="20" r="170" fill="#FFFFFF" opacity="0.35"/>
+  <circle cx="40" cy="380" r="120" fill="#E89A85" opacity="0.6"/>
+  <text x="40" y="60" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1E1E2E">DysTinct</text>
+  <text x="40" y="200" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#1E1E2E">Notre court-métrage</text>
+</svg>

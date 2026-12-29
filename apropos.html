@@ -17,7 +17,7 @@
   <header>
     <div class="header-contenu">
       <a href="index.html" class="logo">
-        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys, retour à l'accueil" width="152" height="40">
+        <img src="images/logo-nom.svg" alt="DysTinct, retour à l'accueil" width="217" height="44">
       </a>
       <nav>
         <ul>
@@ -46,13 +46,116 @@
     </section>
 
     <!-- texte de présentation -->
-    <section class="presentation"></section>
+    <section class="presentation">
+      <h2>Pourquoi DysTinct existe</h2>
+      <div class="presentation-grille">
+        <div class="presentation-texte">
+          <p>DysTinct est une association créée en 2026 à Paris. Elle lutte contre les discriminations envers les enfants qui ont un trouble dys (dyslexie, dysorthographie, dysgraphie, dyspraxie, dysphasie, dyscalculie).</p>
+          <p>Notre nom mélange « dys » et « distinct » : ces enfants fonctionnent différemment, mais ça ne veut pas dire qu'ils sont moins capables.</p>
+          <p>Comme ce handicap ne se voit pas, ils doivent sans arrêt justifier leurs difficultés et on les soupçonne souvent de paresse. Le problème vient rarement d'un camarade méchant : il vient surtout d'une école pas adaptée et d'adultes qui ne connaissent pas ces troubles.</p>
+          <p>Notre objectif : faire reconnaître les troubles dys comme de vrais troubles neurologiques, d'abord à l'école, et redonner de la crédibilité aux enfants et à leurs parents.</p>
+        </div>
+        <img src="images/eleve-stresse-maths.jpg" alt="Un élève, la tête entre les mains, devant son cahier de maths" class="presentation-image">
+      </div>
+    </section>
 
-    <!-- frise chronologique -->
-    <section class="frise"></section>
+    <!-- les troubles dys expliqués : une vidéo + un texte par trouble -->
+    <section class="troubles" id="troubles">
+      <h2>Les troubles dys, c'est quoi ?</h2>
+      <div class="troubles-intro">
+        <p>Les troubles dys touchent 5 à 7 % des enfants d'âge scolaire : en moyenne, un ou deux élèves par classe. Ce sont des troubles du cerveau qui apparaissent pendant le développement et qui durent toute la vie. Ils n'ont rien à voir avec l'intelligence, la paresse ou l'éducation.</p>
+        <p>Un enfant dys apprend autrement, pas moins bien. Pourtant, il entend souvent « fais un effort », « t'es lent » ou « t'es nul ». Près de 40 % des enfants dys ont même plusieurs troubles en même temps.</p>
+        <p>Chez DysTinct, on pense qu'aucun enfant ne devrait être moqué ou mis à l'écart à cause de sa façon d'apprendre. Voici, trouble par trouble, ce qu'il faut savoir.</p>
+      </div>
+
+      <!-- les 6 vidéos en grille, chaque trouble sous sa vidéo -->
+      <div class="troubles-grille">
+
+        <article class="trouble">
+          <video src="videos/01-dyslexie.mp4" controls preload="none" poster="images/affiche-dyslexie.svg" width="270" height="480"></video>
+          <h3>La dyslexie</h3>
+          <p>Un trouble de la lecture : le cerveau a du mal à relier les lettres aux sons.</p>
+        </article>
+
+        <article class="trouble">
+          <video src="videos/02-dysorthographie.mp4" controls preload="none" poster="images/affiche-dysorthographie.svg" width="270" height="480"></video>
+          <h3>La dysorthographie</h3>
+          <p>Un trouble de l'orthographe : retenir comment les mots s'écrivent est très difficile.</p>
+        </article>
+
+        <article class="trouble">
+          <video src="videos/03-dysgraphie.mp4" controls preload="none" poster="images/affiche-dysgraphie.svg" width="270" height="480"></video>
+          <h3>La dysgraphie</h3>
+          <p>Un trouble de l'écriture à la main : former chaque lettre demande un gros effort.</p>
+        </article>
+
+        <article class="trouble">
+          <video src="videos/04-dyscalculie.mp4" controls preload="none" poster="images/affiche-dyscalculie.svg" width="270" height="480"></video>
+          <h3>La dyscalculie</h3>
+          <p>Un trouble du calcul : les nombres et les quantités ont du mal à prendre du sens.</p>
+        </article>
+
+        <article class="trouble">
+          <video src="videos/05-dyspraxie.mp4" controls preload="none" poster="images/affiche-dyspraxie.svg" width="270" height="480"></video>
+          <h3>La dyspraxie (TDC)</h3>
+          <p>Un trouble de la coordination : organiser ses gestes est difficile.</p>
+        </article>
+
+        <article class="trouble">
+          <video src="videos/06-dysphasie.mp4" controls preload="none" poster="images/affiche-dysphasie.svg" width="270" height="480"></video>
+          <h3>La dysphasie (TDL)</h3>
+          <p>Un trouble du langage oral : les mots ne sortent pas comme on le voudrait.</p>
+        </article>
+
+      </div>
+
+      <p class="sources">Sources : Inserm, « Troubles spécifiques des apprentissages » (5 à 7 % des enfants concernés, 40 % avec plusieurs troubles, définitions et aménagements) ; Santé.fr, « Les dys, des troubles durables mais qui se prennent en charge ».</p>
+    </section>
+
+    <!-- frise chronologique (le point et le trait sont faits avec ::before et ::after) -->
+    <section class="frise">
+      <h2>Notre histoire</h2>
+      <ul class="frise-liste">
+        <li>Janvier 2026 · Création de DysTinct</li>
+        <li>Mars 2026 · Premier atelier en classe</li>
+        <li>Mai 2026 · Lancement des vidéos TikTok</li>
+        <li>Septembre 2026 · Premier groupe de parole</li>
+        <li>Octobre 2026 · Premier événement caritatif</li>
+      </ul>
+    </section>
 
     <!-- utilisation des fonds -->
-    <section class="transparence"></section>
+    <section class="transparence">
+      <h2>Où <span class="surligne">va votre argent</span></h2>
+      <p class="transparence-titre">Utilisation des fonds</p>
+      <div class="fonds-ligne">
+        <span class="fonds-nom">Ateliers en classe</span>
+        <div class="fonds-barre"><div class="fonds-remplissage" style="width: 35%;"></div></div>
+        <span class="fonds-pct">35 %</span>
+      </div>
+      <div class="fonds-ligne">
+        <span class="fonds-nom">Matériel adapté</span>
+        <div class="fonds-barre"><div class="fonds-remplissage" style="width: 25%;"></div></div>
+        <span class="fonds-pct">25 %</span>
+      </div>
+      <div class="fonds-ligne">
+        <span class="fonds-nom">Vidéos et sensibilisation</span>
+        <div class="fonds-barre"><div class="fonds-remplissage" style="width: 20%;"></div></div>
+        <span class="fonds-pct">20 %</span>
+      </div>
+      <div class="fonds-ligne">
+        <span class="fonds-nom">Groupes de parole</span>
+        <div class="fonds-barre"><div class="fonds-remplissage" style="width: 10%;"></div></div>
+        <span class="fonds-pct">10 %</span>
+      </div>
+      <div class="fonds-ligne">
+        <span class="fonds-nom">Fonctionnement</span>
+        <div class="fonds-barre"><div class="fonds-remplissage" style="width: 10%;"></div></div>
+        <span class="fonds-pct">10 %</span>
+      </div>
+
+      <p class="decisions">Décisions : participatives, à la majorité.</p>
+    </section>
   </main>
 
   <!-- footer -->
