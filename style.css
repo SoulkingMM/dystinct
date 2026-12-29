@@ -9,6 +9,7 @@
       - mode dys
       - header
       - footer
+      - bande et vague en haut des pages
       - sections des pages
       - responsive commun
    2. accueil
@@ -112,8 +113,10 @@ img {
 }
 
 /* surlignage des titres */
+/* z-index: 0 garde le trait au-dessus des fonds de couleur (sinon il passe derrière) */
 .surligne {
   position: relative;
+  z-index: 0;
 }
 
 .surligne::after {
@@ -402,6 +405,19 @@ footer ul {
   outline: 3px solid var(--texte);
 }
 
+/* bande vert pâle en haut de chaque page, sur toute la largeur */
+.bande {
+  background-color: #E6F2EF;
+  padding-bottom: 24px;
+}
+
+/* la vague sous la bande : une image svg de la même couleur, étirée sur toute la largeur */
+.vague {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
 /* sections des pages */
 main section {
   max-width: 1120px;
@@ -484,9 +500,9 @@ main section {
   display: block;
 }
 
-/* texte foncé + surlignage vert de l'asso (le vert est trop clair pour écrire avec) */
+/* texte foncé + surlignage corail de l'asso (le vert ne se verrait pas sur la bande verte) */
 .hero .surligne::after {
-  background-color: var(--vert);
+  background-color: var(--corail);
 }
 
 .hero-boutons {

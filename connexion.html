@@ -43,33 +43,37 @@
 
   <main>
     <!-- formulaire de connexion (démonstration) -->
-    <section class="compte">
-      <div class="compte-boite">
-        <h1>Se connecter</h1>
-        <p>Connectez-vous pour suivre vos dons et vos inscriptions.</p>
-        <form>
-          <label for="email">E-mail</label>
-          <input type="email" id="email">
-          <label for="mdp">Mot de passe</label>
-          <input type="password" id="mdp">
-          <div class="compte-ligne">
-            <p class="case"><input type="checkbox" id="souvenir"> <label for="souvenir">Se souvenir de moi</label></p>
-            <a href="#">Mot de passe oublié ?</a>
+    <!-- bande vert pâle + vague -->
+    <div class="bande">
+      <section class="compte">
+        <div class="compte-boite">
+          <h1>Se connecter</h1>
+          <p>Connectez-vous pour suivre vos dons et vos inscriptions.</p>
+          <form>
+            <label for="email">E-mail</label>
+            <input type="email" id="email">
+            <label for="mdp">Mot de passe</label>
+            <input type="password" id="mdp">
+            <div class="compte-ligne">
+              <p class="case"><input type="checkbox" id="souvenir"> <label for="souvenir">Se souvenir de moi</label></p>
+              <a href="#">Mot de passe oublié ?</a>
+            </div>
+            <button type="submit" class="btn btn-don btn-large">Se connecter</button>
+          </form>
+  
+          <p class="separateur">ou continuer avec</p>
+          <div class="boutons-sociaux">
+            <a href="#" class="btn btn-contour">Google</a>
+            <a href="#" class="btn btn-contour">Apple</a>
+            <a href="#" class="btn btn-contour">Facebook</a>
+            <a href="#" class="btn btn-contour">Lien par e-mail</a>
           </div>
-          <button type="submit" class="btn btn-don btn-large">Se connecter</button>
-        </form>
-
-        <p class="separateur">ou continuer avec</p>
-        <div class="boutons-sociaux">
-          <a href="#" class="btn btn-contour">Google</a>
-          <a href="#" class="btn btn-contour">Apple</a>
-          <a href="#" class="btn btn-contour">Facebook</a>
-          <a href="#" class="btn btn-contour">Lien par e-mail</a>
+  
+          <p class="compte-bas">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
         </div>
-
-        <p class="compte-bas">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
-      </div>
-    </section>
+      </section>
+    </div>
+    <img src="images/vague.svg" alt="" class="vague">
   </main>
 
   <!-- footer -->

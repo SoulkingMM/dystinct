@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+  <!-- vague sous le hero : même couleur que le fond du hero, le reste est transparent -->
+  <path d="M0,0 L1440,0 L1440,28 C1200,78 960,78 720,46 C480,14 240,14 0,58 Z" fill="#E6F2EF"/>
+</svg>
