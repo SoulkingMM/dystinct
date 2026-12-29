@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Faire un don - DysTinct</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lexend:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -61,6 +62,9 @@
         <!-- formulaire de don (démonstration) -->
         <section class="formulaire-don">
           <form>
+            <!-- avertissement : le site est un projet étudiant -->
+            <p class="alerte-demo"><strong>Démonstration, aucun paiement réel.</strong> N'entrez pas votre vraie carte bancaire : ce formulaire ne fait rien.</p>
+
             <!-- sélecteur en pur css : boutons radio cachés + label -->
             <h2>1 · Fréquence</h2>
             <div class="groupe-choix">
@@ -109,6 +113,7 @@
               <input type="radio" name="paiement" id="apple-pay">
               <label for="apple-pay" class="choix">Apple Pay</label>
             </div>
+            <p class="note-demo">Démonstration : n'entrez pas votre vraie carte.</p>
             <label for="carte">Numéro de carte</label>
             <input type="text" id="carte" placeholder="•••• •••• •••• ••••">
             <div class="deux-champs">
@@ -122,7 +127,7 @@
               </div>
             </div>
 
-            <p class="accord"><input type="checkbox" id="accord"> <label for="accord">J'accepte la politique de confidentialité</label></p>
+            <p class="accord"><input type="checkbox" id="accord"> <label for="accord">J'accepte la <a href="confidentialite.html">politique de confidentialité</a></label></p>
             <button type="submit" class="btn btn-don btn-valider">Valider mon don</button>
           </form>
         </section>
@@ -171,8 +176,12 @@
       <div>
         <h3>Newsletter</h3>
         <form class="newsletter">
-          <input type="email" placeholder="votre@email.fr">
-          <button type="submit" class="btn btn-don">OK</button>
+          <label for="newsletter-email">Votre e-mail</label>
+          <div class="newsletter-ligne">
+            <input type="email" id="newsletter-email" placeholder="votre@email.fr">
+            <button type="submit" class="btn btn-don">OK</button>
+          </div>
+          <p class="newsletter-accord"><input type="checkbox" id="newsletter-accord"> <label for="newsletter-accord">J'accepte de recevoir la newsletter (<a href="confidentialite.html">confidentialité</a>)</label></p>
         </form>
       </div>
       <div>
@@ -185,7 +194,7 @@
       </div>
     </div>
     <div class="conteneur footer-bas">
-      <p>© 2026 DysTinct · <a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
+      <p>© 2026 DysTinct · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
     </div>
   </footer>
 

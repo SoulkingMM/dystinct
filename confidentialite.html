@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confidentialité - DysTinct</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lexend:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- mode dys : case à cocher invisible (le bouton est dans le header) -->
+  <input type="checkbox" id="mode-dys">
+
+  <!-- header -->
+  <header>
+    <div class="header-contenu">
+      <a href="index.html" class="logo">
+        <img src="images/logo-nom.svg" alt="DysTinct, retour à l'accueil" width="217" height="44">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="valeurs.html">Nos valeurs</a></li>
+          <li><a href="equipe.html">L'équipe</a></li>
+        </ul>
+      </nav>
+      <div class="recherche">
+        <input type="search" placeholder="Rechercher">
+        <img src="images/loupe.svg" alt="" width="28" height="28">
+      </div>
+      <a href="connexion.html" class="btn btn-contour">
+        <img src="images/compte.svg" alt="" width="24" height="24">
+        Connexion
+      </a>
+      <a href="don.html" class="btn btn-don">Faire un don</a>
+      <label for="mode-dys" class="bouton-dys">Mode dys</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="titre-page">
+      <h1>Politique de confidentialité</h1>
+    </section>
+
+    <!-- texte de la politique de confidentialité -->
+    <section class="page-texte">
+      <h2>Ce site ne garde aucune donnée</h2>
+      <p>DysTinct est une association fictive et ce site est un projet étudiant. Les formulaires (don, inscription, connexion, contact et newsletter) sont des démonstrations : ce que vous tapez n'est ni envoyé, ni enregistré.</p>
+
+      <h2>Si le site était réel</h2>
+      <p>Voici ce que l'association ferait de vos informations :</p>
+      <ul>
+        <li><strong>Ce qu'on demande :</strong> votre nom, votre e-mail et, pour un don, votre adresse (pour le reçu fiscal).</li>
+        <li><strong>Pourquoi :</strong> vous répondre, envoyer la newsletter si vous l'avez acceptée, et envoyer les reçus de vos dons.</li>
+        <li><strong>Qui les voit :</strong> seulement l'équipe de DysTinct. Elles ne sont jamais vendues.</li>
+        <li><strong>Combien de temps :</strong> le temps nécessaire, puis elles sont supprimées.</li>
+      </ul>
+
+      <h2>Vos droits</h2>
+      <p>Le RGPD vous permet de voir, corriger ou supprimer vos informations, et de refuser qu'on les utilise. Pour cela, écrivez-nous avec le <a href="equipe.html#contact">formulaire de contact</a>. En cas de problème, vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
+
+      <h2>Cookies et services extérieurs</h2>
+      <p>Le site n'utilise pas de cookies. Les vidéos sont hébergées sur le site lui-même. Les polices Lexend et Fredoka sont chargées depuis Google Fonts : votre navigateur contacte donc les serveurs de Google, qui reçoivent votre adresse IP.</p>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="conteneur footer-colonnes">
+      <div>
+        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys" width="250" height="66">
+        <p>Pour qu'aucun enfant n'ait à se justifier</p>
+      </div>
+      <div>
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="valeurs.html">Nos valeurs</a></li>
+          <li><a href="equipe.html">L'équipe</a></li>
+          <li><a href="don.html">Faire un don</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Newsletter</h3>
+        <form class="newsletter">
+          <label for="newsletter-email">Votre e-mail</label>
+          <div class="newsletter-ligne">
+            <input type="email" id="newsletter-email" placeholder="votre@email.fr">
+            <button type="submit" class="btn btn-don">OK</button>
+          </div>
+          <p class="newsletter-accord"><input type="checkbox" id="newsletter-accord"> <label for="newsletter-accord">J'accepte de recevoir la newsletter (<a href="confidentialite.html">confidentialité</a>)</label></p>
+        </form>
+      </div>
+      <div>
+        <h3>Nos réseaux</h3>
+        <ul>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="conteneur footer-bas">
+      <p>© 2026 DysTinct · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

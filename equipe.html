@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L'équipe - DysTinct</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lexend:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -53,25 +54,25 @@
           <div class="profil-photo">MM</div>
           <div class="profil-bio"><p>[Bio à compléter : qui tu es, pourquoi tu t'engages.]</p></div>
           <h2 class="profil-nom">Maaty Manchour</h2>
-          <p class="profil-role">[Rôle]</p>
+          <p class="profil-role">Développement web et charte graphique</p>
         </article>
         <article class="profil">
           <div class="profil-photo">AB</div>
           <div class="profil-bio"><p>[Bio à compléter : qui tu es, pourquoi tu t'engages.]</p></div>
           <h2 class="profil-nom">Amina Bedda</h2>
-          <p class="profil-role">[Rôle]</p>
+          <p class="profil-role">Rédaction et accessibilité</p>
         </article>
         <article class="profil">
           <div class="profil-photo">MZ</div>
           <div class="profil-bio"><p>[Bio à compléter : qui tu es, pourquoi tu t'engages.]</p></div>
           <h2 class="profil-nom">Méïssane Zemmouri</h2>
-          <p class="profil-role">[Rôle]</p>
+          <p class="profil-role">Charte graphique et vidéos</p>
         </article>
         <article class="profil">
           <div class="profil-photo">MM</div>
           <div class="profil-bio"><p>[Bio à compléter : qui tu es, pourquoi tu t'engages.]</p></div>
           <h2 class="profil-nom">Mathilde Machado</h2>
-          <p class="profil-role">[Rôle]</p>
+          <p class="profil-role">Contenus web et vidéos</p>
         </article>
       </div>
     </section>
@@ -83,7 +84,45 @@
           <h2>Envie de nous aider ?</h2>
           <p>Une heure par mois ou plus, il y a une place pour vous : animer un atelier, accueillir un groupe de parole, aider à tourner nos vidéos ou parler de nous autour de vous.</p>
         </div>
-        <a href="inscription.html" class="btn btn-don">Devenir bénévole</a>
+        <a href="#contact" class="btn btn-don">Devenir bénévole</a>
+      </div>
+    </section>
+
+    <!-- formulaire de contact et de bénévolat (démonstration) -->
+    <section class="contact" id="contact">
+      <div class="compte-boite">
+        <h2>Nous contacter</h2>
+        <p>Une question, une envie de devenir bénévole ? Écrivez-nous, on vous répond.</p>
+        <p class="note-demo">Formulaire de démonstration : rien n'est envoyé.</p>
+        <form>
+          <p class="compte-question">Votre demande :</p>
+          <div class="groupe-choix">
+            <input type="radio" name="demande" id="benevole" checked>
+            <label for="benevole" class="choix">Devenir bénévole</label>
+            <input type="radio" name="demande" id="question">
+            <label for="question" class="choix">Poser une question</label>
+            <input type="radio" name="demande" id="autre-demande">
+            <label for="autre-demande" class="choix">Autre</label>
+          </div>
+
+          <div class="deux-champs">
+            <div>
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom">
+            </div>
+            <div>
+              <label for="nom">Nom</label>
+              <input type="text" id="nom">
+            </div>
+          </div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email">
+          <label for="message">Votre message</label>
+          <textarea id="message" rows="5"></textarea>
+
+          <p class="case"><input type="checkbox" id="accord-contact"> <label for="accord-contact">J'accepte que DysTinct utilise mes informations pour me répondre (<a href="confidentialite.html">politique de confidentialité</a>)</label></p>
+          <button type="submit" class="btn btn-don btn-large">Envoyer</button>
+        </form>
       </div>
     </section>
   </main>
@@ -107,8 +146,12 @@
       <div>
         <h3>Newsletter</h3>
         <form class="newsletter">
-          <input type="email" placeholder="votre@email.fr">
-          <button type="submit" class="btn btn-don">OK</button>
+          <label for="newsletter-email">Votre e-mail</label>
+          <div class="newsletter-ligne">
+            <input type="email" id="newsletter-email" placeholder="votre@email.fr">
+            <button type="submit" class="btn btn-don">OK</button>
+          </div>
+          <p class="newsletter-accord"><input type="checkbox" id="newsletter-accord"> <label for="newsletter-accord">J'accepte de recevoir la newsletter (<a href="confidentialite.html">confidentialité</a>)</label></p>
         </form>
       </div>
       <div>
@@ -121,7 +164,7 @@
       </div>
     </div>
     <div class="conteneur footer-bas">
-      <p>© 2026 DysTinct · <a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
+      <p>© 2026 DysTinct · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
     </div>
   </footer>
 

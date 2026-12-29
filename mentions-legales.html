@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales - DysTinct</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/logo-petit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lexend:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- mode dys : case à cocher invisible (le bouton est dans le header) -->
+  <input type="checkbox" id="mode-dys">
+
+  <!-- header -->
+  <header>
+    <div class="header-contenu">
+      <a href="index.html" class="logo">
+        <img src="images/logo-nom.svg" alt="DysTinct, retour à l'accueil" width="217" height="44">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="valeurs.html">Nos valeurs</a></li>
+          <li><a href="equipe.html">L'équipe</a></li>
+        </ul>
+      </nav>
+      <div class="recherche">
+        <input type="search" placeholder="Rechercher">
+        <img src="images/loupe.svg" alt="" width="28" height="28">
+      </div>
+      <a href="connexion.html" class="btn btn-contour">
+        <img src="images/compte.svg" alt="" width="24" height="24">
+        Connexion
+      </a>
+      <a href="don.html" class="btn btn-don">Faire un don</a>
+      <label for="mode-dys" class="bouton-dys">Mode dys</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="titre-page">
+      <h1>Mentions légales</h1>
+    </section>
+
+    <!-- texte des mentions légales -->
+    <section class="page-texte">
+      <h2>Éditeur du site</h2>
+      <p>DysTinct est une association fictive, créée pour un projet étudiant : la SAE 1.06 du BUT MMI (1re année), à l'IUT de Sénart-Fontainebleau.</p>
+      <p>Site réalisé par Maaty Manchour, Amina Bedda, Méïssane Zemmouri et Mathilde Machado.</p>
+      <p>Pour nous écrire : <a href="equipe.html#contact">formulaire de contact</a>.</p>
+
+      <h2>Hébergement</h2>
+      <p>Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+      <h2>Site de démonstration</h2>
+      <p>Ce site est un exercice. Aucun don n'est encaissé, aucun paiement n'est réel et aucun compte n'est créé : les formulaires n'envoient rien.</p>
+
+      <h2>Crédits</h2>
+      <ul>
+        <li>Logo, charte graphique, vidéos des troubles dys et court-métrage : l'équipe DysTinct.</li>
+        <li>Illustration de l'élève aux lettres mélangées (accueil) : « 1 jour, 1 question ».</li>
+        <li>Illustration de l'élève devant son cahier (à propos) : [source à compléter].</li>
+        <li>Photos des actions (atelier, groupe de parole, matériel adapté) : [source à compléter].</li>
+        <li>Polices : Lexend et Fredoka (Google Fonts) et OpenDyslexic, sous licence SIL Open Font License.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <p>Les chiffres sur les troubles dys viennent de l'Inserm et de Santé.fr.</p>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="conteneur footer-colonnes">
+      <div>
+        <img src="images/logo-grand.svg" alt="DysTinct, association pour les enfants dys" width="250" height="66">
+        <p>Pour qu'aucun enfant n'ait à se justifier</p>
+      </div>
+      <div>
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="valeurs.html">Nos valeurs</a></li>
+          <li><a href="equipe.html">L'équipe</a></li>
+          <li><a href="don.html">Faire un don</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Newsletter</h3>
+        <form class="newsletter">
+          <label for="newsletter-email">Votre e-mail</label>
+          <div class="newsletter-ligne">
+            <input type="email" id="newsletter-email" placeholder="votre@email.fr">
+            <button type="submit" class="btn btn-don">OK</button>
+          </div>
+          <p class="newsletter-accord"><input type="checkbox" id="newsletter-accord"> <label for="newsletter-accord">J'accepte de recevoir la newsletter (<a href="confidentialite.html">confidentialité</a>)</label></p>
+        </form>
+      </div>
+      <div>
+        <h3>Nos réseaux</h3>
+        <ul>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="conteneur footer-bas">
+      <p>© 2026 DysTinct · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

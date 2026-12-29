@@ -2,23 +2,26 @@
 
 Site de l'association DysTinct, réalisé dans le cadre de la SAE 1.06 (BUT1 MMI, IUT Sénart-Fontainebleau).
 DysTinct lutte contre la discrimination que subissent les enfants atteints de troubles dys
-(dyslexie, dysorthographie, dyspraxie, dysphasie, dyscalculie).
+(dyslexie, dysorthographie, dysgraphie, dyscalculie, dyspraxie, dysphasie).
 
 ## Arborescence
 
 ```
 dystinct/
-├── index.html        Accueil
-├── apropos.html      À propos et histoire
-├── valeurs.html      Nos valeurs et notre combat
-├── equipe.html       L'équipe et nos bénévoles
-├── don.html          Faire un don
-├── connexion.html    Connexion / espace membre
-├── inscription.html  Création de compte
-├── style.css         Feuille de style commune
+├── index.html                Accueil
+├── apropos.html              À propos, troubles dys en vidéo, histoire, transparence
+├── valeurs.html              Nos valeurs et notre combat
+├── equipe.html               L'équipe, bénévolat et contact
+├── don.html                  Faire un don (démonstration)
+├── connexion.html            Connexion / espace membre
+├── inscription.html          Création de compte
+├── mentions-legales.html     Mentions légales
+├── confidentialite.html      Politique de confidentialité
+├── style.css                 Feuille de style commune
 ├── favicon.ico
-└── images/
-    └── logo.svg      Logo provisoire (à remplacer)
+├── images/                   Logos, icônes, photos et couvertures des vidéos
+├── polices/                  Police OpenDyslexic (mode dys) et sa licence
+└── videos/                   Les 6 vidéos des troubles dys et le court-métrage
 ```
 
 ## Qui fait quoi (à compléter)
@@ -32,7 +35,7 @@ dystinct/
 | don.html | [Prénom] |
 | connexion.html / inscription.html | [Prénom] |
 | style.css | [Prénom] |
-| Textes | Fady, Amina |
+| Textes | Amina |
 | Logo et charte graphique | Méïssane, Maaty |
 
 ## Règles du groupe

@@ -17,6 +17,7 @@
    5. équipe
    6. don
    7. connexion et inscription
+   8. mentions légales et confidentialité
    chaque page a son responsive à la fin de son bloc
    === */
 
@@ -67,8 +68,13 @@ h1, h2, h3 {
   line-height: 1.2;
 }
 
-input, button {
+input, button, textarea {
   font-family: inherit;
+}
+
+/* couleur des liens dans tout le site (sinon bleu par défaut) */
+a {
+  color: var(--texte);
 }
 
 img {
@@ -289,13 +295,19 @@ footer ul {
   gap: 32px;
 }
 
-.newsletter {
+/* newsletter : étiquette, champ + bouton, puis case de consentement */
+.newsletter label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.newsletter-ligne {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.newsletter input {
+.newsletter-ligne input {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid #CCC;
@@ -303,8 +315,43 @@ footer ul {
   font-size: 16px;
 }
 
+.newsletter-accord {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.newsletter-accord input {
+  margin-top: 6px;
+}
+
+.newsletter-accord label {
+  display: inline;
+  margin: 0;
+}
+
+.newsletter-accord a {
+  text-decoration: underline;
+}
+
 .footer-bas {
   margin-top: 24px;
+}
+
+/* avertissements « démonstration » (don et contact) */
+.alerte-demo {
+  background-color: var(--jaune);
+  border-radius: 23px;
+  padding: 12px 16px;
+  margin: 16px 0 0;
+}
+
+.note-demo {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: bold;
+  margin: 12px 0 0;
 }
 
 /* formulaires : sélecteur radio et champs côte à côte (pages don et inscription) */
@@ -589,9 +636,10 @@ main section {
 }
 
 /* bandeau don */
+/* coins concentriques : arrondi = arrondi du bouton (23px) + padding (24px) */
 .bandeau-boite {
   background-color: #F9E6DA;
-  border-radius: 16px;
+  border-radius: 47px;
   padding: 24px 40px;
 }
 
@@ -887,7 +935,7 @@ main section {
   justify-content: space-between;
   gap: 24px;
   background-color: #F9E6DA;
-  border-radius: 16px;
+  border-radius: 47px;
   padding: 24px 40px;
 }
 
@@ -987,7 +1035,7 @@ main section {
   justify-content: space-between;
   gap: 24px;
   background-color: #EDE6DA;
-  border-radius: 16px;
+  border-radius: 47px;
   padding: 24px 40px;
 }
 
@@ -1072,9 +1120,10 @@ main section {
 }
 
 /* formulaire */
+/* coins concentriques : arrondi de la carte = arrondi du bouton (23px) + padding (24px) */
 .don-contenu .formulaire-don {
   background-color: white;
-  border-radius: 20px;
+  border-radius: 47px;
   padding: 8px 24px 24px;
 }
 
@@ -1133,15 +1182,17 @@ main section {
    ================================================== */
 
 /* la carte blanche du formulaire, centrée */
+/* coins concentriques : arrondi = arrondi du bouton (23px) + padding (32px) */
 .compte-boite {
   max-width: 560px;
   margin: 0 auto;
   background-color: white;
-  border-radius: 20px;
+  border-radius: 55px;
   padding: 32px 40px;
 }
 
-.compte-boite h1 {
+.compte-boite h1,
+.compte-boite h2 {
   margin-top: 0;
 }
 
@@ -1152,7 +1203,8 @@ main section {
 
 .compte-boite input[type="text"],
 .compte-boite input[type="email"],
-.compte-boite input[type="password"] {
+.compte-boite input[type="password"],
+.compte-boite textarea {
   width: 100%;
   padding: 10px;
   border: 1px solid #CCC;
@@ -1227,10 +1279,32 @@ main section {
 @media (max-width: 600px) {
   .compte-boite {
     padding: 24px 20px;
+    border-radius: 47px;
   }
 
   .boutons-sociaux,
   .boutons-sociaux-3 {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ==================================================
+   8. mentions légales et confidentialité
+   ================================================== */
+
+/* texte long : lignes pas trop longues pour bien lire */
+.page-texte p,
+.page-texte ul {
+  max-width: 760px;
+}
+
+.page-texte h2 {
+  margin: 32px 0 8px;
+  font-size: 24px;
+}
+
+.page-texte a {
+  color: var(--texte);
+  font-weight: bold;
 }
