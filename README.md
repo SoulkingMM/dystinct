@@ -24,17 +24,18 @@ dystinct/
 └── videos/                   Les 6 vidéos des troubles dys et le court-métrage
 ```
 
-## Qui fait quoi (à compléter)
+## Qui fait quoi
 
 | Page | Responsable |
 | --- | --- |
-| index.html | [Prénom] |
-| apropos.html | [Prénom] |
-| valeurs.html | [Prénom] |
-| equipe.html | [Prénom] |
-| don.html | [Prénom] |
-| connexion.html / inscription.html | [Prénom] |
-| style.css | [Prénom] |
+| index.html | Maaty |
+| apropos.html | Mathilde |
+| valeurs.html | Méïssane |
+| equipe.html | Maaty |
+| don.html | Amina |
+| connexion.html / inscription.html | Amina |
+| mentions-legales.html / confidentialite.html | Maaty |
+| style.css | Maaty (partie commune), chacun le bloc de sa page |
 | Textes | Amina |
 | Logo et charte graphique | Méïssane, Maaty |
 
