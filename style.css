@@ -1,17 +1,9 @@
-/* ==
+/* ==================================================
    sommaire
-   1. commun (tout le site) : on prévient le groupe avant de toucher
-      - couleurs et base
-      - boutons
-      - surlignage des titres
-      - barre de progression
-      - formulaires (sélecteur radio, champs côte à côte)
-      - mode dys
-      - header
-      - footer
-      - bande et vague en haut des pages
-      - sections des pages
-      - responsive commun
+   1. commun (on prévient le groupe avant de toucher)
+      couleurs et base, boutons, surlignage, barres,
+      mode dys, header, footer, formulaires,
+      bande et vague, sections, responsive
    2. accueil
    3. à propos
    4. valeurs
@@ -20,12 +12,12 @@
    7. connexion et inscription
    8. mentions légales et confidentialité
    chaque page a son responsive à la fin de son bloc
-   === */
+   ================================================== */
 
 
-/* =========
+/* ==================================================
    1. commun
-   ==== */
+   ================================================== */
 
 /* couleurs et polices */
 :root {
@@ -37,7 +29,7 @@
   --police-titres: 'Fredoka', Arial, sans-serif;
 }
 
-/* police opendyslexic (fichiers dans le dossier polices) */
+/* police du mode dys */
 @font-face {
   font-family: 'OpenDyslexic';
   src: url("polices/OpenDyslexic-Regular.woff2");
@@ -73,7 +65,6 @@ input, button, textarea {
   font-family: inherit;
 }
 
-/* couleur des liens dans tout le site (sinon bleu par défaut) */
 a {
   color: var(--texte);
 }
@@ -112,8 +103,7 @@ img {
   vertical-align: middle;
 }
 
-/* surlignage des titres */
-/* z-index: 0 garde le trait au-dessus des fonds de couleur (sinon il passe derrière) */
+/* surlignage : un trait derrière le mot, fait avec ::after */
 .surligne {
   position: relative;
   z-index: 0;
@@ -131,27 +121,27 @@ img {
   z-index: -1;
 }
 
-/* barre de progression (accueil et don) */
-.barre {
+/* barres de progression (accueil, à propos, don) */
+.barre,
+.fonds-barre {
   height: 12px;
   background-color: #F6E3D6;
   border-radius: 10px;
 }
 
-.barre-remplie {
+.barre-remplie,
+.fonds-remplissage {
   height: 100%;
   background-color: var(--corail);
   border-radius: 10px;
 }
 
-/* mode dys */
-/* la case est invisible mais marche toujours au clavier (tab + espace) */
+/* mode dys : une case cachée (qui marche au clavier) et son label en bouton */
 #mode-dys {
   position: fixed;
   opacity: 0;
 }
 
-/* le bouton est tout à droite du header */
 .bouton-dys {
   padding: 6px 14px;
   border-radius: 30px;
@@ -162,19 +152,16 @@ img {
   cursor: pointer;
 }
 
-/* bouton activé */
 #mode-dys:checked ~ header .bouton-dys {
   background-color: var(--texte);
   color: white;
 }
 
-/* contour quand on arrive dessus au clavier */
 #mode-dys:focus ~ header .bouton-dys {
   outline: 3px solid var(--corail);
 }
 
-/* quand la case est cochée : le contenu et le footer passent en opendyslexic */
-/* le header garde sa police, sinon il ne tient plus sur une ligne (opendyslexic est très large) */
+/* case cochée : main et footer en opendyslexic (le header est trop étroit pour elle) */
 #mode-dys:checked ~ main,
 #mode-dys:checked ~ footer {
   font-family: 'OpenDyslexic', Arial, sans-serif;
@@ -187,7 +174,6 @@ header {
   border-bottom: 1px solid black;
 }
 
-/* pleine largeur : le logo est collé à gauche, le mode dys collé à droite */
 .header-contenu {
   display: flex;
   flex-wrap: wrap;
@@ -219,7 +205,6 @@ nav ul {
 }
 
 nav a {
-  color: var(--texte);
   text-decoration: none;
   font-size: 17px;
 }
@@ -232,7 +217,7 @@ nav a.actif {
   font-weight: bold;
 }
 
-/* la loupe est posée dans le champ, à droite */
+/* la loupe est posée dans le champ */
 .recherche {
   position: relative;
 }
@@ -271,7 +256,6 @@ footer {
 }
 
 footer a {
-  color: var(--texte);
   text-decoration: none;
 }
 
@@ -298,7 +282,7 @@ footer ul {
   gap: 32px;
 }
 
-/* newsletter : étiquette, champ + bouton, puis case de consentement */
+/* newsletter */
 .newsletter label {
   display: block;
   margin-bottom: 6px;
@@ -342,23 +326,44 @@ footer ul {
   margin-top: 24px;
 }
 
-/* avertissements « démonstration » (don et contact) */
-.alerte-demo {
-  background-color: var(--jaune);
-  border-radius: 23px;
-  padding: 12px 16px;
-  margin: 16px 0 0;
+/* formulaires (don, connexion, inscription, contact) */
+.formulaire-don label,
+.compte-boite label {
+  display: block;
+  margin-top: 12px;
 }
 
-.note-demo {
+.formulaire-don input[type="text"],
+.formulaire-don input[type="email"],
+.compte-boite input[type="text"],
+.compte-boite input[type="email"],
+.compte-boite input[type="password"],
+.compte-boite textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #CCC;
+  border-radius: 10px;
   font-size: 16px;
-  font-style: normal;
-  font-weight: bold;
+}
+
+/* case à cocher et son texte sur la même ligne */
+.case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 12px 0 0;
 }
 
-/* formulaires : sélecteur radio et champs côte à côte (pages don et inscription) */
-/* deux champs côte à côte */
+.case label {
+  margin: 0;
+}
+
+.btn-large {
+  width: 100%;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
 .deux-champs {
   display: flex;
   gap: 20px;
@@ -368,7 +373,20 @@ footer ul {
   flex: 1;
 }
 
-/* sélecteur en pur css : le bouton radio est caché, on clique sur le label */
+.alerte-demo {
+  background-color: var(--jaune);
+  border-radius: 23px;
+  padding: 12px 16px;
+  margin: 16px 0 0;
+}
+
+.note-demo {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0 0;
+}
+
+/* sélecteur en pur css : le radio est caché, on clique sur le label */
 .groupe-choix {
   display: flex;
   flex-wrap: wrap;
@@ -394,24 +412,21 @@ footer ul {
   background-color: #F4D3C2;
 }
 
-/* le choix sélectionné : fond corail et texte en gras */
 .groupe-choix input:checked + .choix {
   background-color: var(--corail);
   font-weight: bold;
 }
 
-/* contour quand on arrive sur un choix au clavier */
 .groupe-choix input:focus + .choix {
   outline: 3px solid var(--texte);
 }
 
-/* bande vert pâle en haut de chaque page, sur toute la largeur */
+/* bande vert pâle en haut des pages, et la vague (image svg) dessous */
 .bande {
   background-color: #E6F2EF;
   padding-bottom: 24px;
 }
 
-/* la vague sous la bande : une image svg de la même couleur, étirée sur toute la largeur */
 .vague {
   display: block;
   width: 100%;
@@ -425,23 +440,14 @@ main section {
   padding: 48px 24px 0;
 }
 
-/* responsive commun : tablette */
-@media (max-width: 900px) {
-  .footer-colonnes {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* responsive commun : petit écran */
-/* on cache la recherche pour que le header reste sur une ligne et ne prenne pas tout l'écran */
+/* responsive commun : on cache la recherche pour garder le header sur une ligne */
 @media (max-width: 1150px) {
   .recherche {
     display: none;
   }
 }
 
-/* responsive commun : tablette et téléphone */
-/* ligne 1 : logo + mode dys, ligne 2 : le menu, ligne 3 : connexion + don */
+/* responsive commun : logo + mode dys, puis le menu, puis les boutons */
 @media (max-width: 1000px) {
   .bouton-dys {
     order: 1;
@@ -455,6 +461,13 @@ main section {
 
   header .btn {
     order: 3;
+  }
+}
+
+/* responsive commun : tablette */
+@media (max-width: 900px) {
+  .footer-colonnes {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -483,24 +496,24 @@ main section {
   align-items: center;
 }
 
-/* titre sur 2 lignes et 2 couleurs comme la maquette */
 .hero h1 {
   font-size: 46px;
   font-weight: 700;
   margin-top: 0;
 }
 
-/* le blanc de l'image disparaît, le dessin se pose sur le fond crème */
-.hero-image {
-  mix-blend-mode: multiply;
-}
-
+/* le titre sur 2 lignes */
 .titre-ligne1,
 .titre-ligne2 {
   display: block;
 }
 
-/* texte foncé + surlignage corail de l'asso (le vert ne se verrait pas sur la bande verte) */
+/* le fond blanc de l'image disparaît dans la bande */
+.hero-image {
+  mix-blend-mode: multiply;
+}
+
+/* corail : un trait vert ne se verrait pas sur la bande verte */
 .hero .surligne::after {
   background-color: var(--corail);
 }
@@ -522,7 +535,7 @@ main section {
   font-size: 22px;
 }
 
-/* un mot = la version mélangée + la vraie posée par-dessus */
+/* chaque mot : la version mélangée, et la vraie posée par-dessus */
 .mot {
   position: relative;
   display: inline-block;
@@ -542,8 +555,7 @@ main section {
   transform: translateY(-8px);
 }
 
-/* au survol : le mot mélangé disparaît, le vrai descend à sa place */
-/* :active = quand on appuie avec le doigt sur téléphone */
+/* au survol (ou au doigt avec :active), le vrai mot remplace le mélangé */
 .simulation-texte:hover .faux,
 .simulation-texte:active .faux {
   opacity: 0;
@@ -584,7 +596,6 @@ main section {
 }
 
 .mission a {
-  color: var(--texte);
   font-weight: bold;
 }
 
@@ -625,7 +636,7 @@ main section {
   margin-top: 0;
 }
 
-/* le témoignage de sophie (notre persona principal) a une colonne plus large */
+/* sophie, notre persona principal, a une colonne plus large */
 .temoignages-grille {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -651,8 +662,7 @@ main section {
   font-size: 21px;
 }
 
-/* bandeau don */
-/* coins concentriques : arrondi = arrondi du bouton (23px) + padding (24px) */
+/* bandeau don (coins concentriques : 47px = arrondi du bouton 23px + padding 24px) */
 .bandeau-boite {
   background-color: #F9E6DA;
   border-radius: 47px;
@@ -681,7 +691,6 @@ main section {
 }
 
 .bandeau-liens a {
-  color: var(--texte);
   font-weight: bold;
 }
 
@@ -737,7 +746,6 @@ main section {
   max-width: 760px;
 }
 
-/* les 6 vidéos en grille : 3 colonnes sur ordinateur */
 .troubles-grille {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -766,7 +774,7 @@ main section {
   font-size: 16px;
 }
 
-/* frise chronologique verticale */
+/* frise verticale : le point avec ::before, le trait avec ::after */
 .frise-liste {
   list-style: none;
   margin: 0;
@@ -778,7 +786,6 @@ main section {
   padding-bottom: 28px;
 }
 
-/* le point corail devant chaque date */
 .frise-liste li::before {
   content: "";
   position: absolute;
@@ -790,7 +797,6 @@ main section {
   background-color: var(--corail);
 }
 
-/* le trait qui relie un point au suivant */
 .frise-liste li::after {
   content: "";
   position: absolute;
@@ -812,7 +818,7 @@ main section {
   text-transform: uppercase;
 }
 
-/* une ligne = le nom | la barre | le pourcentage */
+/* une ligne : le nom | la barre | le pourcentage */
 .fonds-ligne {
   display: grid;
   grid-template-columns: 220px 1fr 60px;
@@ -820,18 +826,6 @@ main section {
   align-items: center;
   max-width: 900px;
   margin-bottom: 16px;
-}
-
-.fonds-barre {
-  height: 14px;
-  background-color: #F6E3D6;
-  border-radius: 10px;
-}
-
-.fonds-remplissage {
-  height: 100%;
-  background-color: var(--corail);
-  border-radius: 10px;
 }
 
 .fonds-pct {
@@ -880,7 +874,6 @@ main section {
   text-align: center;
 }
 
-/* les 5 valeurs en grille */
 .valeurs-list {
   list-style: none;
   margin: 0;
@@ -890,7 +883,6 @@ main section {
   gap: 20px;
 }
 
-/* les 6 troubles en grille */
 .troubles-list {
   margin: 0;
   display: grid;
@@ -898,7 +890,7 @@ main section {
   gap: 20px;
 }
 
-/* cartes : bords arrondis, ombre, et elles montent un peu au survol */
+/* cartes arrondies avec ombre, qui montent au survol */
 .valeurs-list li,
 .troubles-list div {
   background-color: white;
@@ -989,16 +981,15 @@ main section {
 
 .equipe-grille {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px 24px;
 }
 
-/* la carte sert de repère pour la bio posée par-dessus la photo */
 .profil {
   position: relative;
 }
 
-/* en attendant les vraies photos : les initiales sur fond vert */
+/* les initiales en attendant les photos */
 .profil-photo {
   display: flex;
   align-items: center;
@@ -1013,7 +1004,7 @@ main section {
   font-weight: 700;
 }
 
-/* la bio est cachée par-dessus la photo et apparaît au survol */
+/* la bio est posée sur la photo, invisible, et apparaît au survol */
 .profil-bio {
   position: absolute;
   top: 0;
@@ -1070,7 +1061,7 @@ main section {
   }
 }
 
-/* équipe sur téléphone : pas de survol, donc la bio est toujours affichée sous la photo */
+/* équipe sur téléphone : pas de survol, la bio s'affiche sous la photo */
 @media (max-width: 600px) {
   .equipe-grille {
     grid-template-columns: 1fr;
@@ -1104,14 +1095,13 @@ main section {
   margin-top: 32px;
 }
 
-/* les sections de la page don n'ont pas les marges des autres sections */
+/* sans les marges des autres sections */
 .don-contenu section {
   max-width: none;
   margin: 0;
   padding: 0;
 }
 
-/* petits titres en majuscules */
 .don-contenu h2 {
   font-size: 16px;
   text-transform: uppercase;
@@ -1135,45 +1125,11 @@ main section {
   white-space: nowrap;
 }
 
-/* formulaire */
-/* coins concentriques : arrondi de la carte = arrondi du bouton (23px) + padding (24px) */
+/* formulaire (coins concentriques : 47px = arrondi du bouton 23px + padding 24px) */
 .don-contenu .formulaire-don {
   background-color: white;
   border-radius: 47px;
   padding: 8px 24px 24px;
-}
-
-.formulaire-don label {
-  display: block;
-  font-size: 16px;
-  margin-top: 12px;
-}
-
-.formulaire-don input[type="text"],
-.formulaire-don input[type="email"] {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #CCC;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-/* case à cocher + texte sur la même ligne */
-.formulaire-don .accord {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.formulaire-don .accord label {
-  margin: 0;
-}
-
-.btn-valider {
-  width: 100%;
-  margin-top: 8px;
-  font-size: 18px;
 }
 
 /* où va l'argent */
@@ -1197,8 +1153,7 @@ main section {
    7. connexion et inscription
    ================================================== */
 
-/* la carte blanche du formulaire, centrée */
-/* coins concentriques : arrondi = arrondi du bouton (23px) + padding (32px) */
+/* carte blanche centrée (coins concentriques : 55px = arrondi du bouton 23px + padding 32px) */
 .compte-boite {
   max-width: 560px;
   margin: 0 auto;
@@ -1212,23 +1167,7 @@ main section {
   margin-top: 0;
 }
 
-.compte-boite label {
-  display: block;
-  margin-top: 12px;
-}
-
-.compte-boite input[type="text"],
-.compte-boite input[type="email"],
-.compte-boite input[type="password"],
-.compte-boite textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #CCC;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-/* se souvenir de moi + mot de passe oublié sur la même ligne */
+/* se souvenir de moi | mot de passe oublié */
 .compte-ligne {
   display: flex;
   flex-wrap: wrap;
@@ -1239,26 +1178,7 @@ main section {
 
 .compte-ligne a,
 .compte-bas a {
-  color: var(--texte);
   font-weight: bold;
-}
-
-/* case à cocher + texte sur la même ligne */
-.case {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 12px 0 0;
-}
-
-.compte-boite .case label {
-  margin: 0;
-}
-
-.btn-large {
-  width: 100%;
-  margin-top: 20px;
-  font-size: 18px;
 }
 
 .separateur {
@@ -1266,7 +1186,6 @@ main section {
   text-align: center;
 }
 
-/* boutons google, apple, facebook */
 .boutons-sociaux {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1309,7 +1228,7 @@ main section {
    8. mentions légales et confidentialité
    ================================================== */
 
-/* texte long : lignes pas trop longues pour bien lire */
+/* lignes pas trop longues pour bien lire */
 .page-texte p,
 .page-texte ul {
   max-width: 760px;
@@ -1321,6 +1240,5 @@ main section {
 }
 
 .page-texte a {
-  color: var(--texte);
   font-weight: bold;
 }

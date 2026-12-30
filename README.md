@@ -36,7 +36,7 @@ dystinct/
 | connexion.html / inscription.html | Amina |
 | mentions-legales.html / confidentialite.html | Maaty |
 | style.css | Maaty (partie commune), chacun le bloc de sa page |
-| Textes | Amina |
+| Textes | Fady, Amina |
 | Logo et charte graphique | Méïssane, Maaty |
 
 ## Règles du groupe
